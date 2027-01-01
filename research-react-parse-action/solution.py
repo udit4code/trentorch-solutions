@@ -9,7 +9,8 @@ def parse_action(text: str) -> Any:
     Returns:
         (name, argument) from the first action line, or None if there is no action.
     """
-    match = re.search(r"^\s*Action:\s*([A-Za-z_]\w*)\[(.*?)\]", text, re.MULTILINE)
+    regex_expression = r"^\s*Action:\s*([A-Za-z_]\w*)\[(.*?)\]"
+    match = re.search(regex_expression, text, re.MULTILINE)
     if not match:
         return None
     name, argument = match.groups()
